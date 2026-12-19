@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+<head>
+
+    <meta charset = "utf-8"> <!--meta means refering to itself & more precise;y it means metadata here, so the attributes tell data about the page's data (text, images, etc) to the browser-->
+    <title>The Evolution of Computer Networks</title>
+    <!--<meta http-equiv="refresh" content="2; url=https://www.google.com"> Tells the browser to treat this meta tag as an equivalent to a response header sent by the web server & refresh only or then move to another url-->
+    <style> 
+        main{
+            color: magenta;
+            text-decoration: none;
+            font-size: 20pt;
+        }
+    </style> <!--style, script & link are to be put in the header so the browser knows what is the exact style used down before drawing the page, what are the exact releations & what files to refer to.-->
+    
+</head>
+
+
+
+
+
+<body>
+    <header>
+
+        <h1>Computer Networks</h1>
+        <p>Computer networks is a tool used for communication between computing devices. There are 3 types to be discussed</p>
+        <ul>
+            <li><a id="main" href="#LAN">LAN</a></li> 
+            <li><a id="main" href="#MAN">MAN</a></li>
+            <li><a id="main" href="#WAN">WAN</a></li> 
+                <!--Since <a> tag is an inline element then it can be put in <li> which is also an inline element-->
+                <!--But block elements can't be put in inline elements e.g X <strong> <header>...</header> </strong> except for <a>-->
+                <!--Also block elements take a full line alone-->
+        </ul>
+    </header>
+
+    <main>
+
+        <img src="url / path on computer starting from this folder" alt="alternative text for the image if it didn't load & for screen reader to read" title="the title of the image when hovering on it"> <!--img is a self closing tag, so it doesn't need a closing tag. It is also an inline element-->
+    
+        <!--Video/audio tags work similarly-->
+        <video controls> 
+            <source src="url / path on computer starting from this folder" type="media type (ex. video)/exention name"> <!--source is a self closing tag, so it doesn't need a closing tag. It is also an inline element-->
+            <source src="url / path on computer starting from this folder" type="video/exention name">
+            ..........................................................................................
+            ..........................................................................................
+            No video playback support from this browser. <!--This is a fallback message for browsers that don't support the video tag-->
+        </video> <!--The video & audio tags work the same way and work as if-else statements starting with the first source tag & if not supported goes to the second till the message-->
+
+        <form method="post | get" action="direction">
+
+            <label for="the input id">HTML</label>
+            <input type="text" id="the input id" name="field"> <!--A field is where the value (The text written here & explicitly value="..." in some input types) is sent to at the database in the backend-->
+            <!--If multiple inputs have the same name, they will be sent as an array to the backend & if choices, are exclusive in radio buttons-->
+        </form> 
+
+    </main>
+
+</body>
+</html>
+
+<!--Generality from lowest to highest: id (unique) -> class -> tag -->
