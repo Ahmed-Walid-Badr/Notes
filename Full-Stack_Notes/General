@@ -1,0 +1,1 @@
+"index" is the main file servers search for by default when a client requests a folder (website e.g. https://google.com) without a certain file. "Named so as a heritage from the era of the main page being the page with all links to other pages
