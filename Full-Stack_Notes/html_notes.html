@@ -87,26 +87,300 @@ Hello
 
 World
 </p>
-<!--They will appear in the same way, as the newlines in the <p></p> element are ignored-->
+<!--They will appear in the same way, as the spaces more than 1 & newlines in all elements (except <pre></pre>) are ignored by default-->
 
 
 <!------------------------------------------------------------------------------------------------>
 
 
 <!--
-title -> Local Attribute
+title => Global Attribute
 
-href -> Local Attribute
+href => Local Attribute
 
-src -> Local Attribute
+src => Local Attribute
 
-hidden -> Global Attribute
+hidden => Global Attribute
 
-charset -> Local Attribute
+charset => Local Attribute
 
-class -> Global Attribute
+class => Global Attribute
 
-id -> Global Attribute
+id => Global Attribute
 
-type -> Local Attribute
+type => Local Attribute
 -->
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+      b => Bold => "For users"
+
+      strong => Bold Important Text => "For SEOs"
+
+      i => Italic => "For users"
+
+      em => Emphasized => "For SEOs"
+
+      mark => Marked Text Or Highlighted Text
+
+      u => Underline => "For users"
+
+      del => Deleted Text => "For SEOs & users"
+
+      ins => Inserted Text => "For SEOs & users"
+
+      sub => Subscript
+
+      sup => Superscript
+
+      small => Smaller text
+     -->
+    <!--Examples:-->
+    <h1>Book Store</h1>
+
+    <p>This Is My <b>Book Store</b>, Welcome</p>
+
+    <p>This Is My <strong>Book Store</strong>, Welcome</p>
+
+    <p>This Is My <i>Book Store</i>, Welcome</p>
+
+    <p>This Is My <em>Book Store</em>, Welcome</p>
+
+    <p>This Is My Book Store, <mark>Welcome</mark></p>
+    
+    <p>This Is My Book Store, <u>Welcome</u></p>
+
+    <p>This Is My Book Store, <small>Welcome</small></p>
+
+    <p>This Is My <del>Book Store</del>, Welcome</p>
+
+    <p><del>$100</del> $80</p>
+
+    <p>This Is My <ins>Book Store</ins>, Welcome</p>
+
+    <p>h<sub>2</sub>o</p>
+
+    <p>2<sup>2</sup></p>
+  </body>
+</html>
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+      ul => Unorderd List
+      li => List Item
+      ol => Ordered List
+    -->
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>
+        JS
+        <ul>
+          <li>Angular</li>
+          <li>Reactjs</li>
+          <li>Vuejs</li>
+        </ul>
+      </li>
+    </ul>
+    
+    <!--
+      ol => reversed => Reverse The Ordering
+      ol => start => Start From Position
+      ol => type => Type Of Ordering
+      li => value => Value To Continue Ordering From (it content is a number representing the order of the value to continue ordering from)
+    -->
+    <ol>
+      <li value="50">Name</li>
+      <li>Address</li>
+      <li>Id</li>
+    </ol>
+    
+    <!--
+      dl => Description List
+      dt => Description Term
+      dd => Description Details
+    -->
+    <dl>
+      <dt>HTML</dt>
+      <dd>Language Of The Web</dd>
+      <dd>The First Lan</dd>
+      <dt>CSS</dt>
+      <dd>Language Of The Visuals</dd>
+    </dl>
+
+
+    <!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+    Write down all the uses of the Anchor that you know.
+    "Redirecting to/ Opening another page (Requesting a certain file or the page & so get 'index' file)"
+    "Opening media like images, video, audio"
+    "Jumping to a certain element in the page using its id"
+    "Opening e-mail addresses"
+    -->
+
+
+    <!------------------------------------------------------------------------------------------------>
+    
+    
+
+    <!--
+      thead
+      tbody
+      tfoot
+      tr => Table Row
+      td => Table Data Cell
+      th => Table Header Cell
+      table => border => a local attribute that specifies the thickness of a table border
+      td/th => colspan => a local attribute that specifies the span of a data cell/ header cell horizontally by column units
+      td/th => rowspan => a local attribute that specifies the span of a data cell/ header cell vertically by row units
+    -->
+    <table border="1">
+      <caption>
+        Students Marks
+      </caption>
+      <tr>
+        <th>First</th>
+        <th>Last</th>
+        <th>Marks</th>
+      </tr>
+      <tr>
+        <td>Osama</td>
+        <td>Mohamed</td>
+        <td>40</td>
+      </tr>
+      <tr>
+        <td>Osama</td>
+        <td>Mohamed</td>
+        <td>40</td>
+      </tr>
+      <tr>
+        <td>Osama</td>
+        <td>Mohamed</td>
+        <td>40</td>
+      </tr>
+      <tr>
+        <td>Osama</td>
+        <td>Mohamed</td>
+        <td>40</td>
+      </tr>
+      <tr>
+        <td colspan="2">Total</td>
+        <td>160</td>
+      </tr>
+    </table>
+
+
+    <!------------------------------------------------------------------------------------------------>
+    
+
+<!--
+A <span></span> is used just to be able to customize a specific part of an element (for example a paragraph) with 0 initial customization. We can alsoconclude it is an inline element
+e.g. <p>This Is <span>My</span> <b>Book Store</b>, Welcome</p>
+
+Likely <div></div> elements are containers that allow us to customize a group of elements collectively. It is a block element, though it can contain block elements & be contained by other containers
+
+<span> can't be used instead of <div> as span isn't a container & can't contain block elements
+-->
+  
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+    <audio></audio> element has a closing tag & has an src attribute which contains the source of the media to display (if not media it will not display it)
+    BUT <audio src="local path/url"></audio> is a bad practice as giving the browser one audio file only that it may not support its extension will fail to work
+    INSTEAD use <source src="" type=""> self-closing tag which acts as the if-else statements
+    
+
+    <audio>
+      <source src="path1" type="audio/MME extenion name"> <= Check first
+
+      <source src="path2" type="audio/MME extenion name"> <= If the first isn't supported, check second
+
+      <source src="path3" type="audio/MME extenion name"> <= If the second isn't supported, check third & so on
+
+      These audio extesions aren't supported <= If none of the above is supported, display this
+    </audio>
+    -->
+      
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+    <video></video> element has a closing tag & has an src attribute which contains the source of the media to display (if not media it will not display it)
+    BUT <video src="local path/url"></video> is a bad practice as giving the browser one video file only that it may not support its extension will fail to work
+    INSTEAD use <source src="" type=""> self-closing tag which acts as the if-else statements
+
+
+    <video>
+      <source src="path1" type="video/MME extenion type"> <= Check first
+
+      <source src="path2" type="video/MME extenion type"> <= If the first isn't supported, check second
+
+      <source src="path3" type="video/MME extenion type"> <= If the second isn't supported, check third & so on
+
+      These video extensions aren't supported <= If none of the above is supported, display this
+    </video>
+      -->
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+    control => Adds the controls for the audio/video
+    autoplay => Plays the audio/video automatically => Blocked by chrome as it is a bad practice to open audios/videos involuntarily in pages
+    loop => loops the audio/video file again & again
+    muted => starts the audio/video muted by default even if running (better pair autoplay with it if using autoplay)
+    video => width/height => controls the display width/height for a video
+    video => poster => adds a thumbnail for the video & takes a source to the image
+    -->
+
+    <audio controls autoplay loop muted>
+
+    </audio>
+
+    <video controls autoplay loop muted width="" height="" poster="">
+
+    </video>
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<!-- 
+What are the elements found in the language from the following elements?
+
+Header
+Nav
+Main
+Aside
+Picture
+Figure
+Footer
+FigCaption
+Section
+Command
+Ruby
+Data
+Article
+Install
+Text
+
+"All Except Text, Install, Command"
+-->
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<!--Semantic HTML elements act as well-named div containers & are more SEO-friendly-->
