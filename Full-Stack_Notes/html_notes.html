@@ -335,6 +335,10 @@ Likely <div></div> elements are containers that allow us to customize a group of
 
 <!------------------------------------------------------------------------------------------------>
 
+<!--A MIME Type tells the browser the type of this media & its extension. The browser can use this to know if it supports this media or not-->
+
+<!------------------------------------------------------------------------------------------------>
+
 
     <!--
     control => Adds the controls for the audio/video
@@ -366,8 +370,10 @@ Main
 Aside
 Picture
 Figure
-Footer
 FigCaption
+Footer
+Fieldset
+Legend
 Section
 Command
 Ruby
@@ -384,3 +390,199 @@ Text
 
 
 <!--Semantic HTML elements act as well-named div containers & are more SEO-friendly-->
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+    <!--
+    form => action => Tells the browser which destination (Example file path) to send the form data to when the user submits it
+
+    form => novalidate => Ignores any validations (Used when testing/ debugging for example)
+
+    form => method => Tells the browser how to send the form data to the destination
+        * GET (Default): Appends form data to the destination URL as name=value pairs (url?name=value&name=value).
+        * POST: Sends form data inside the body of the HTTP request, keeping it out of the URL.
+
+    form/a => target => attribute specifies where to open a linked document or display a form response
+
+    input => type => Specifies the type of an input 
+
+    input => required => makes a the input field required for the user
+
+    input => placeholder => puts a greyed text in the field box as a message to the user on this field
+
+    input => value => puts an initial value for the input field (Used for example when the user wants to change their data from the website settings)
+
+    input => name => specifies the name of this field for the target page that recieves this form data when the user submits
+
+    input => readonly => makes a field readonly but it is still sent with the data
+
+    input => disabled => makes the field readonly + doens't send it with form data
+
+    input => autofocus => makes the field automatically focused on when opening the form page 
+
+    input => minlength/maxlength => specifies a length range for the inputed data
+
+    input => min/max => for numerical data specifies the minimum/maximum inputted value 
+    -->
+
+    <form>
+      <div>
+        <label>Username</label>  <!--Labels an input field & can be tied to a certain input field where pressing it activates using it that input element id in the attribute for=""-->
+        <input type="text" required placeholder="username"> <!--Makes an input field for the user to input data-->
+      </div>
+      <br>
+      <div>
+        <label>Password</label>
+        <input type="password" required placeholder="Enter a strong password">
+      </div>
+      <input type="submit"> <!--Makes a submit button for this specific form-->
+      <input type="submit" value="save"> <!--Makes a save button for this specific form acting the same way as submit-->
+      <button type="submit">ButtonText</button> <!--Makes a button, but not a normal button here, instead it has a type submit for this specific form-->
+    </form>
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<!--
+input types:
+
+text
+password
+submit
+reset
+email
+hidden
+color
+range
+number
+radio => Multiple inputs connected together by giving them the same name attribute content
+checkbox => Multiple inputs connected together by giving them the same name attribute content
+file
+search
+url
+date
+month
+time
+-->
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<!--
+select => name => Specifies the name of the field for example for the backend servers/files
+select => multiple => Allows selecting multiple choices from the drop down menu
+option => value => Determines the value to be sent on choosing this option & submitting
+option => selected => Makes the option selected by default on opening the form page
+-->
+
+
+<form>
+  <label for="book">Choose Book:</label>
+  <select name="Books" id="book"> <!--A drop down box with all written options & sends the when selecting the a text (option element content), the corresponding value is sent-->
+    <option value="Book1">Book1</option>
+    <option value="Book2">Book2</option>
+    <option value="Book3">Book3</option>
+  </select>
+</form>
+
+<form>
+  <label for="book">Choose Book:</label>
+  <select name="Books" id="book">
+    <optgroup label="Comedy Books"> <!--optgroup groups the options nested in it & label attribute puts a label for this group in the drop down menu-->
+    <option value="Book1">Book1</option>
+    <option value="Book2">Book2</option>
+    <option value="Book3">Book3</option>
+    </optgroup>
+
+    <optgroup label="Kids Stories">
+    <option value="Book5">Book4</option>
+    <option value="Book4">Book5</option>
+    <option value="Book6">Book6</option>
+    </optgroup>
+  </select>
+</form>
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<!--
+textarea => name => Specifies the field name for example for the backend servers/files
+textarea => rows/cols => specifies the textarea size by rows & columns units
+textarea => Other attributes that apply for text input types apply here
+-->
+
+
+<form><textarea name="Main-Body" cols="30" rows="10">Optional By-Default Text</textarea></form>
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<form>
+      <input list="programming" name="prog"> <!--list connects the datalist options with id=programming to the input field-->
+
+      <datalist id="programming"> 
+        <option value="Python"><!--Here the value is written as text-->
+        <option value="PHP">
+        <option value="C#">
+        <option value="C">
+        <option value="C++">
+        <option value="Scala">
+      </datalist>
+</form>
+
+<!--Datalist allows one more searching in the drop down menu it offers-->
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<q></q> <!--Quote Element: Displays its content in double quotations => used for quotes-->
+<blockquote></blockquote> <!--Same as q but as a block element => used for long quotes-->
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<button></button> <!--Makes a Button & displays the content of the button element on it. This button obtains its functionality from JS-->
+    
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<code></code> <!--Used to display code-->
+
+<pre></pre> <!--Preformatted Text: Keeps the exact format of spaces & newlines for its content-->
+
+<iframe src="" frameborder="0" width="" height=""></iframe> <!--Displays the page obtained from the source in a box & frameboarder specifies the frame of this box 
+                                                                though displaying a page is better using APIs -->
+
+
+
+<!------------------------------------------------------------------------------------------------>
+
+
+<fieldset>
+
+  <legend>Label</legend>
+
+  <input id="val1" type="radio" name="name" value="value1">
+  <label for="val1">Value1</label>
+
+  <input id="val2" type="radio" name="name" value="value2">
+  <label for="val2">Value2</label>
+
+  <input id="val3" type="radio" name="name" value="value3">
+  <label for="val3">Value3</label>
+
+</fieldset>
+
+<!--
+fieldset is a semantic html element used to group form inputs instead of divs, & legend acts the same way as a label for the whole radio box
+And as usual this is better for SEOs & screen readers for accessiblity
+-->
