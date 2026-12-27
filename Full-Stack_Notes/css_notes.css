@@ -1,0 +1,82 @@
+/* 
+CSS: Cascading Style Sheet is a style sheet language 
+     used to describe the presentation and visual design of a document written in a markup language like HTML.
+
+There are three types:
+    * External CSS (Lowest Precedence): CSS code written in an external file then linked using <link> tag
+    * Internal CSS: CSS code between the opening <style> tag & closing </style> tag
+    * Inline CSS (Highest Precedence): CSS Code written withing a tag's opening tag (or the single tag's only tag) using the attribute style
+*/
+
+
+/* ============================================================= */
+
+
+/* 
+A professional tip is that if we have multiple external CSS files (for example multiple pages link them) 
+then the best practice is to put them in a folder like the media (images, videos, etc)   
+*/
+
+
+/* ============================================================= */
+
+
+/* 
+
+element {
+
+    property: value;
+    property2: value;
+
+} The properties are applied on all elements of type "element" 
+
+.class {
+
+    property: value;
+
+} The properties are applied on all elements of class "class" 
+
+#id {
+
+    property: value;
+
+} The properties are applied on the only element with id "id"
+ 
+*/
+
+
+/* ============================================================= */
+
+
+/* 
+Every element in HTML is treated as a rectangular box, a concept known as CSS Box Model
+The CSS Box Model is composed inside to outside of:
+    * Content (Surrounding the element)
+    * Padding
+    * Border
+    * Margin
+Keep in mind that Paddings, Boarders & margins are divided into inline (right/left) & block (upper/lower). ex. inline margins & block margins
+
+Note:
+    * inline margins => On the line margins
+    * block margins => The margin that makes this element a block 
+*/
+
+
+/* ============================================================= */
+
+
+div {
+  background-color: red; /* Color Name */
+  background-color: rgb(0 0 0 / 50%); /* gb() function => Red channel, Green channel, Blue channel, Alpha Channel (Opacity) */
+  background-color: #FF0000; /* Color Hex Code => One Byte (Two hexa digits) for each colour */
+  background-image: url("../imgs/learn-programming.png"); /* To set an image as the background for the element*/
+  background-repeat: no-repeat; /* Specifies how background images are tiled after they have been sized and positioned */
+  background-repeat: repeat-x; /* repeats the image on horizontally only */
+  background-repeat: repeat-y /* repeats on vertically only */
+}
+
+
+/* ============================================================= */
+
+
