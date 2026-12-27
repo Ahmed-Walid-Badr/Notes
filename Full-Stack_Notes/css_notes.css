@@ -66,17 +66,98 @@ Note:
 /* ============================================================= */
 
 
-div {
+/*
+CSS properties can be divided into two types:
+    * One-Value Property
+    * More-than-One-Value Property => Is a usually a short hand for multiple one-value properties under it & this can be observed in the devs tools of the browser
+*/
+
+
+/* ============================================================= */
+
+
+selector {
   background-color: red; /* Color Name */
   background-color: rgb(0 0 0 / 50%); /* gb() function => Red channel, Green channel, Blue channel, Alpha Channel (Opacity) */
   background-color: #FF0000; /* Color Hex Code => One Byte (Two hexa digits) for each colour */
   background-image: url("../imgs/learn-programming.png"); /* To set an image as the background for the element*/
+
   background-repeat: no-repeat; /* Specifies how background images are tiled after they have been sized and positioned */
   background-repeat: repeat-x; /* repeats the image on horizontally only */
-  background-repeat: repeat-y /* repeats on vertically only */
+  background-repeat: repeat-y; /* repeats the image on vertically only */
+
+  background-attachment: fixed; /* Background image is fixed on the screen when you scroll */
+  background-attachment: scroll; /* Background image moves from the screen when you scroll*/
+
+  background-position: center center; /*Specifies the initial position of the background image(s) within their corresponding background positioning area*/
+  background-position: 50% 50%; /*x-percentage y-percentage*/
+  background-position: 20px 30px; /*x-pixels y-pixels & same with other units like pt or cm*/
+
+  background-size: auto; /* Specifies the size of the background images. The default value for this property is auto where the background is of the image's size */
+  background-size: cover; /* cover makes the image cover the page but may be cut off */
+  background-size: contain; /* contain makes the image cover the page & makes the image fully visible with being scalable according to the page's available space */
 }
 
 
 /* ============================================================= */
 
 
+selector {
+
+    /* Top Right Bottom Left */
+    /* 10px 10px 10px 10px */
+    padding: 10px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 10px 20px */
+    padding: 10px 20px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 15px 20px */
+    padding: 10px 20px 15px;
+
+    /* Padding can't have a -ve value*/
+    /* Padding is like an inner space for the element that pushes its content away from the CSS Box borders*/
+}
+
+
+/* ============================================================= */
+
+
+selector {
+
+    /* Top Right Bottom Left */
+    /* 10px 10px 10px 10px */
+    margin: 10px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 10px 20px */
+    margin: 10px 20px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 15px 20px */
+    margin: 10px 20px 15px;
+    /* A -ve value for margin will make the element start getting out of the page as the margin that surrounds the element is now shrinked less than the page's display*/
+
+}
+
+
+/* ============================================================= */
+
+
+selector {
+
+    width: 70% ; /* 70% of the content box & the other layers just surround the new content box length, then if it was a block element it's no longer spanning the whole line but only 70% of it (As its previous content length was the whole line) */
+    margin-left: 15% ; /* 15% from the left leaves, another 15% on the right & that's centered */ 
+    
+    /* OR */
+
+    width: 70% ;
+    margin-left: auto;
+    margin-right: auto;
+    /*
+    Auto makes the margin span the empty parts, so auto for both left & right makes the spanning equal on both sides
+    It needs to be a block-level element. On an inline element like a span, width is ignored and
+    auto margins won't center it.
+    */
+}
