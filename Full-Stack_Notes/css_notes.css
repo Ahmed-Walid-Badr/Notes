@@ -80,6 +80,7 @@ selector {
   background-color: red; /* Color Name */
   background-color: rgb(0 0 0 / 50%); /* gb() function => Red channel, Green channel, Blue channel, Alpha Channel (Opacity) */
   background-color: #FF0000; /* Color Hex Code => One Byte (Two hexa digits) for each colour */
+  background-color: hsl(hue, saturation, lightness);
   background-image: url("../imgs/learn-programming.png"); /* To set an image as the background for the element*/
 
   background-repeat: no-repeat; /* Specifies how background images are tiled after they have been sized and positioned */
@@ -160,4 +161,75 @@ selector {
     It needs to be a block-level element. On an inline element like a span, width is ignored and
     auto margins won't center it.
     */
+}
+
+
+/* ============================================================= */
+
+
+/* Margin is the space outside an element's border, while padding is the space inside an element's border. */
+
+
+/* ============================================================= */
+
+
+selector {
+
+    /* Top Right Bottom Left */
+    /* 10px 10px 10px 10px */
+    border-width: 10px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 10px 20px */
+    border-width: 10px 20px;
+
+    /* Top Right Bottom Left */
+    /* 10px 20px 15px 20px */
+    border-width: 10px 20px 15px;
+
+    /* Top Right Bottom Left */
+    /* red red red red */
+    border-color: red;
+
+    /* Top Right Bottom Left */
+    /* solid solid solid solid */
+    border-style: solid; /* Specifies the border visibility & defaults to "none" where in case of "none", only invisible border is there */
+
+    border: 10px solid red;
+
+}
+
+
+/* ============================================================= */
+
+
+/*
+  "display" property controls the type of element box / display type of element
+
+  Block
+
+  - Takes Full Width If No "width" specified
+  - Takes one line alone (even if not full width)
+  - Allows Padding, Margin, Width, Height
+
+  Inline
+
+  - Doesn't allow Width, Height
+  - Allows Padding And Margin [ Just right + Left ]
+  - Allows Elements Before And After It in The Same Line
+
+  Inline-Block
+
+  - Allow Elements Before And After It in The Same Line
+  - Respect Padding, Margin, Width, Height
+
+*/
+
+
+/* ============================================================= */
+
+
+selector {
+    display: none; /* Makes the element like if it was non-present & doesn't reserve place for it */
+    visibility: hidden; /* Hides the element & reserves its place for it (unvisible not non-existent) */
 }
