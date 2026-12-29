@@ -233,3 +233,65 @@ selector {
     display: none; /* Makes the element like if it was non-present & doesn't reserve place for it */
     visibility: hidden; /* Hides the element & reserves its place for it (unvisible not non-existent) */
 }
+
+
+/* ============================================================= */
+
+
+/* 
+Grouping of Selectors is allowed with commas as separators, so we can apply the same values to multiple selectors by wrtiting the declaraions one time
+This is like functions in programming languages
+*/
+
+selector_1, selector_2, selector_3, selector_n {
+    size: 20px;
+    background-color: red;
+}
+
+
+/* ============================================================= */
+
+
+/* 
+Nesting is getting a selector that is inside another parent selector by placing the parent first then the child selector nested in it 
+*/
+
+div p {  /* Applys on all (p)s inside (div)s */
+    size: 20px;
+    background-color: red;
+}
+
+.my-div p {  /* Applys on all (p)s inside "my-div" class */
+    size: 20px;
+    background-color: red;
+}
+
+
+/* ============================================================= */
+
+
+selector {
+    width: 400px; /* The element's content width is EXCATLY 400px */
+    min-width: 400px; /* The element's content width is AT LEAST 400px */
+    max-width: 400px; /* The element's content width is AT MOST 400px */
+    width: fit-content; /* This value fits the width to the exact width required for the content even for block elements to stop them from spanning the whole line (but they still take the line alone)*/
+} 
+
+/*
+ min-width & max-width can be used together as lower & upper ranges but not with width as width specifies the exact content width 
+ The same here also applies for height
+*/
+
+
+/* ============================================================= */
+
+/* Overflow from the content box can happen if we specify both dimensions, so we can deal with this using multiple values for the property "overflow" */
+selector {
+    overflow: visible; /* Any overflow from the content box is visible */
+    overflow: hidden; /* Any overflow from the content box is ommited */
+    overflow: scroll; /* Two scroll bars are added to scroll */
+    overflow: auto; /* If & only if there is overflow, a scroll bar is added */
+    overflow-x: value; /* Applies the "values" we discussed previously on the x-axis / horizontal overflow */
+    overflow-y: value; /* Applies the "values" we discussed previously on the y-axis / vertical overflow */
+ 
+} 
