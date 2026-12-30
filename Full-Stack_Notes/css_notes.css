@@ -366,7 +366,7 @@ selector {
 selector {
     text-decoration: none; /* Controls decorations applied to font used for an element's text. "none" value removes all decorations including underline */
 
-    text-transform: capitalize; /* Controls capitalization effects of an element's text. */
+    text-transform: capitalize; /* Controls capitalization effects of an element's text. "capitalize" value capitalizes the first letter of each word of the text */
 
     letter-spacing: normal; /* Specifies the spacing between letters & accepts -ve  values. "normal" value sets the spacing the default of the font */
 
