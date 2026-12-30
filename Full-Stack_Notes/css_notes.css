@@ -195,6 +195,8 @@ selector {
     /* solid solid solid solid */
     border-style: solid; /* Specifies the border visibility & defaults to "none" where in case of "none", only invisible border is there */
 
+    border-radius: 10px; /* Specifies the border edges' circliness */
+
     border: 10px solid red;
 
 }
@@ -253,15 +255,15 @@ selector_1, selector_2, selector_3, selector_n {
 
 
 /* 
-Nesting is getting a selector that is inside another parent selector by placing the parent first then the child selector nested in it 
+Nesting is getting a selector that is inside another parent selector at any depth by placing the parent first then the child selector nested in it 
 */
 
-div p {  /* Applys on all (p)s inside (div)s */
+div p {  /* Applys on all (p)s at any depth inside (div)s */
     size: 20px;
     background-color: red;
 }
 
-.my-div p {  /* Applys on all (p)s inside "my-div" class */
+.my-div p {  /* Applys on all (p)s at any depth inside "my-div" class */
     size: 20px;
     background-color: red;
 }
@@ -285,7 +287,11 @@ selector {
 
 /* ============================================================= */
 
-/* Overflow from the content box can happen if we specify both dimensions, so we can deal with this using multiple values for the property "overflow" */
+/* 
+Overflow from the content box can happen to the padding & border and even beyond the whole box if both dimensions are specified, 
+so we can deal with overflowing from the whole box using multiple values for the property "overflow" 
+*/
+
 selector {
     overflow: visible; /* Any overflow from the content box is visible */
     overflow: hidden; /* Any overflow from the content box is ommited */
@@ -294,4 +300,89 @@ selector {
     overflow-x: value; /* Applies the "values" we discussed previously on the x-axis / horizontal overflow */
     overflow-y: value; /* Applies the "values" we discussed previously on the y-axis / vertical overflow */
  
-} 
+}
+
+
+/* ============================================================= */
+
+/*
+ In Styling there is a selector precendence that comes into action when applying the same property with different values on the same target
+ This precendence is follows the greater-binary-greater-precedence pattern:
+    
+    id   class   element
+    0      0        1 (Lowest Precedence)
+    0      1        0
+    0      1        1   (Multiple 1s happen when specifying the parent selector of an identifier type different from the child nested in it specified after it)
+    1      0        0
+    1      0        1
+    1      1        0
+    1      1        1 (Highest Precedence
+
+ */
+ 
+
+/* ============================================================= */
+
+
+/* 
+color property => colors the text inside an element
+text-shadow => Is a shorthand with value for:
+                    * H-Shadow => moves the shadow horizontally
+                    * V-Shadow => moves the shadow vertically
+                    * Shadow Blur => specifies the blur level of a shadow
+                    * Shadow Color
+*/
+
+selector {
+    text-shadow: 1px 5px 10% red;
+}
+
+selector {
+    text-shadow: 1px 5px 10% red,
+                 1px 5px 10% blue,
+                 1px 5px 10% green;
+                 
+}
+/* To add multiple shadows use one single text-shadow with separate shadow defination separated by commas */
+ 
+
+/* ============================================================= */
+
+
+selector {
+    text-align: center; /* text-align takes the text (whatever direction is has) & aligns it horizontally (example: to the center) */
+
+    vertical-align: middle; /* vertical-align aligns the element box relative to the text line (even if no text is there) of the parent element  */
+
+    direction: rtl; /* Specifies the direction of text in the element (example: right-to-left) */
+    
+    /* Note: for arabic pages we can set the direction value rtl in the selector "body" for the Arabic pages */
+}
+ 
+
+/* ============================================================= */
+
+
+selector {
+    text-decoration: none; /* Controls decorations applied to font used for an element's text. "none" value removes all decorations including underline */
+
+    text-transform: capitalize; /* Controls capitalization effects of an element's text. */
+
+    letter-spacing: normal; /* Specifies the spacing between letters & accepts -ve  values. "normal" value sets the spacing the default of the font */
+
+    word-spacing: normal; /* Specifies the spacing between words & accepts px for example as measurement. "normal" value sets the spacing the default 1 or no space */
+
+    text-indent: 10px; /* Specifies the indentation applied to lines of inline content in a text block. 
+                          The indentation only affects the first line of inline content in the text block unless the 'hanging' keyword is specified, 
+                          in which case it affects all lines except the first. 
+                        */
+    
+    line-height: 10px; /* Specifies the spacing between a text block's lines */
+
+    text-wrap-mode: nowrap; /* The text-wrap-mode CSS property controls whether the text inside an element is wrapped under itself. */
+                            /* V.I: The text-wrap-mode is an included in the shorthand white-space which is a STANDARD IN ALL BROWSERS*/
+
+    word-break: break-all; /* Specifies line break for one word to prevent overflow */
+
+    text-overflow: ellipsis; /* Stops overflowing text from reaching the padding & puts ... to tell the user there is still text */
+}
