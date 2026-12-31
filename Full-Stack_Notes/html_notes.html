@@ -620,8 +620,11 @@ Hello Line Three
 
 
         <!--
-        styles, scripts & links to them are put in the head for two main reasons: For the browser to know where to get these files from & for it to know what is 
-        the style & script for elements before building the page .
+        <style> & <link> in an html file are put in the head for two main reasons: For the browser to know where to get these files from & for it to know what is 
+        the style for elements before building the page.
+
+        While <script> either with the attribute or the code nested in it is usually written at the end of the html document for the page to load first then 
+        the scripting.
         -->
 
 
@@ -639,14 +642,14 @@ Hello Line Three
 
         </script>
 
-
-
         <link rel="stylesheet" href="">
         <!--
-        A self closing tag that links external CSS (relation: stylesheet) & javascript (relation: script) to this page
+        A self closing tag that links external CSS (relation: stylesheet) to this page
         using their url or address if local to link.
         -->
 
+        <script src=""></script> <!-- Acts exactly as <link> for javascript files -->
+        
 
 <!------------------------------------------------------------------------------------------------>
 

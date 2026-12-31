@@ -51,7 +51,7 @@ element {
 /* 
 Every element in HTML is treated as a rectangular box, a concept known as CSS Box Model
 The CSS Box Model is composed inside to outside of:
-    * Content (Surrounding the element)
+    * Content Box (Surrounding the content)
     * Padding
     * Border
     * Margin
@@ -97,6 +97,13 @@ selector {
   background-size: auto; /* Specifies the size of the background images. The default value for this property is auto where the background is of the image's size */
   background-size: cover; /* cover makes the image cover the page but may be cut off */
   background-size: contain; /* contain makes the image cover the page & makes the image fully visible with being scalable according to the page's available space */
+}
+
+
+/* ============================================================= */
+
+selector {
+    opacity: 100%; /* Specifies the opacity of the whole element not just the background as the alpha channel in rgb */
 }
 
 
@@ -386,3 +393,104 @@ selector {
 
     text-overflow: ellipsis; /* Stops overflowing text from reaching the padding & puts ... to tell the user there is still text */
 }
+ 
+
+/* ============================================================= */
+
+
+/* 
+Child elements can automatically inherit some from their parents nesting them at one-level depth styles (unless overriden by the child) 
+which may be inheriting from a grandparent and so on till we reach an ancestor that has an actual value set 
+
+Automatic inheritance ignores some properties by such as padding, borders, margins, etc.
+
+For manual inheritance, we can set the value of a property to "inherit" & the child will inherit from his one-level-depth parent
+*/
+ 
+
+/* ============================================================= */
+
+
+selector {
+    font-family: Arial, Helvetica, sans-serif; /* This will make the browser try to render Arial
+                                                  if failed to render or lacks a specific character, 
+                                                  the browser falls back to the next font typeface & we have the general font family mentioned */
+}
+ 
+
+/* ============================================================= */
+
+
+/* 
+CSS Units
+    * px
+    * em => Times => Number of times of the current font size either set manually, inherited or was by default
+    * rem => Root Times => Number of times of the page's root (<html></html> element) font size
+    * percentage => 
+    * VW => View Port Width => The view portal is the page size & the unit vw is 1% of the page's width (Used in responsive font size design
+
+-
+
+1em = 16px This Is Wrong!
+
+Default Font Size For Web Page Is 16px 
+*/
+ 
+
+/* ============================================================= */
+
+
+selector {
+    font-style: italic; /* Allows specifying italic or oblique styles */
+    font-variant: small-caps; /* Specifies variant representations of the font */
+    font-weight: bold; /* Specifies weight (boldness) of the font */
+}
+ 
+
+/* ============================================================= */
+
+
+selector {
+  cursor: pointer; /* Specifies how the cursor looks like when it hovers over the element */
+}
+ 
+
+/* ============================================================= */
+
+
+/* A background is the background of the content box, padding */
+
+/* 
+Nested Elements are placed in the parent's content box surrounded by the padding & margins, 
+& coloring the background of the parent won't bury the nested elements due to the order of painting (paren't first then the children)
+*/
+ 
+
+/* ============================================================= */
+
+
+selector {
+    float: left; /* Takes the element out of normal flow and shifts its margin box to the left or right of its container, 
+                    so inline content wraps around it. It is ignored for absolutely or fixed positioned elements and for flex and grid items, 
+                    and it makes the element block-level though since the element is out of normal flow, the element doesn't take the whole line alone */
+
+    clear: both; /* Indicates which sides of an element's box(es) may not be adjacent to an earlier floating box. The 'clear' property does not consider 
+                    floats inside the element itself or in other block formatting contexts. */
+}
+
+/* 
+The parent of floating elements is still the parent that nests them but when it calculates its width & height it doesn't include the floating elements
+box height or width in its calculation
+*/
+ 
+
+/* ============================================================= */
+
+
+/* 
+There is a function that calculates in css used as a value for properties like margin, width, etc that use measurement unit values
+This function is calc ( )
+
+I trick in calc ( ) is that it allows calculations between different units for example: width: calc (100% - 30px); 
+means set the width with [(100% of the parent's content box width then convert into pixels) - 30px] as the value
+*/

@@ -2,6 +2,8 @@
     --Named so after the heritage from the era of the main page being the page with all links to other pages--
 
 
-• It's generally better to keep all the styling in CSS as large projects requires costly HTML files building, so keeping the styling in an external file &  
-  mainly in it is generally efficient.
+• It's generally better to keep all the styling & scripting in external CSS & JS files, as large projects requires costly HTML files building, 
+  so keeping the styling & scripting mainly in external files is generally efficient.
 
+
+• We can run & debug JS code in the console in dev tools. Also we can run & debug JS code using node.js like this: node "file name"
