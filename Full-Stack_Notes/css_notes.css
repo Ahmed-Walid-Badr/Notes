@@ -494,3 +494,96 @@ This function is calc ( )
 I trick in calc ( ) is that it allows calculations between different units for example: width: calc (100% - 30px); 
 means set the width with [(100% of the parent's content box width then convert into pixels) - 30px] as the value
 */
+ 
+
+/* ============================================================= */
+
+
+/* The Initial Containing Block (ICB) is a rectangle with the exact size of your browser window before you start scrolling */
+
+
+/* ============================================================= */
+
+
+/* 
+Position property sets how an element is positioned in a document (page) it's like adding another layer for the box model & controlling its sides using the properties "top", "right", "bottom", "left":
+    * Static (Default)
+    * Relative => Allows positioning the element any where in the ICB relative to its current position
+    * Absolute => Allows positioning the element any where relative to the parent's padding
+    * Fixed => Allows positioning the element any where on the ICB but this position is fixed & as you scroll
+    * Sticky => The element is placed in its normally but a minimum distance from the page's ends
+*/
+
+selector {
+    position: relative;
+    top: 10px; /* Places 10px above the element pushing it down by 10px (even if it will enter the flow of another element & bypass its margin) */
+
+    /* Relatively-placed elements are still in the document flow, and their places are still reserved & other static elements won't take their places */
+}
+
+selector {
+    position: absolute;
+    top: 10px; /*Pushes down the element from the top of the element's parent by 10px 
+                if and only if the parent anything rather than static, it will keeps seraching for upper depth parent's that aren't static, 
+                if not found it will be placed relative to the Initial Containing Block (ICB)*/
+
+    /* Absolutely-placed elements are NOT in the document flow, and other static elements will take their places */
+}
+
+selector {
+    position: fixed;
+    top: 10px; /* Pushes down the element from the top of the page by 10px  */
+
+    /* Fixed-placed elements are NOT in the document flow, and other static elements will take their places */
+}
+
+selector {
+    position: sticky;
+    top: 10px; /* Places the element by AT LEAST 10px from the top of the page, so when the scrolling away from the ICB the element stays at its normal position 
+                  till the threshold is reached & then the element keeps its 10px space from the top as you scroll */
+
+    /* sticky-placed elements are in the document flow, and their places are still reserved & other static elements won't take their places */
+}
+
+
+/* ============================================================= */
+
+/* The z-index property is the layer property or the z-dimension property */
+
+
+selector_1,
+selector_2,
+selector_3,
+selector_4 {
+    position: relative; /* Also other position types work rather than static */
+}
+
+selector_1 {
+    z-index: auto; /* The default value. Orders consecutive "auto" elements according to their placement in the DOM tree. Specifying another value rather than auto gives this element an upper layer */
+    
+}
+
+selector_2 {
+    z-index: 1;
+}
+
+selector_3 {
+    z-index: 2;
+}
+
+selector_4 {
+    z-index: 3;
+}
+
+/* 
+The element(s) of selector 4 is/are above selector 3 & 2 and 3 is/are above selector 2 and 2 is/are above selector 1 
+And if some elements are with the same z-index, they are placed above each other according to their placement in the HTML DOM tree
+*/
+
+
+/* ============================================================= */
+
+listSelector {
+    list-style-type: disc; /* The default value to give the bullet points before listed items & can be flexibley customized using ::before & ::after in the future insha'allah */
+    list-style-position: outside; /* The default value to make the listing points (bullet points by default) out of the list element's (not the list item) content box & away from the list items' styling */
+}
